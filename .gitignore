@@ -3,9 +3,8 @@ lib/
 bin/
 html/
 latex/
-3rd_party/
 /.vs
-/CMakePresets.json
+
 /CMakeUserPresets.json
 
 /resources/*
@@ -14,3 +13,15 @@ latex/
 !/resources/json/
 /resources/json/*
 !/resources/json/enemy_database.json
+!/resources/6.png
+!/resources/7.png
+!/resources/8.png
+!/resources/scripts/
+/resources/scripts/*
+!/resources/scripts/boss_test.lua
+/dist/
+/out/
+
+/3rd_party/
+/.tools/
+/vcpkg_installed/

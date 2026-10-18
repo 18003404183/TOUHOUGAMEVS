@@ -1,6 +1,6 @@
 #pragma once
 #include<unordered_map>
-#include<glm.hpp>
+#include<glm/glm.hpp>
 #include<string>
 #include"EntityConfig.h"
 #include<iostream>

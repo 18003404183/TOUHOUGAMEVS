@@ -1,5 +1,5 @@
 #include"WaveController.h"
-#include<json.hpp>
+#include<nlohmann/json.hpp>
 #include"fstream"
 #include<iostream>
 #include"EntityConfig.h"

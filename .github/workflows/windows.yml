@@ -1,0 +1,19 @@
+name: Windows build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and package
+        shell: powershell
+        run: ./scripts/build.ps1 -Package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TOUHOU-windows-x64
+          path: dist/TOUHOU-*-x64-windows-static.zip
+          if-no-files-found: error

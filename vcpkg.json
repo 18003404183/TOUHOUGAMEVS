@@ -1,0 +1,27 @@
+{
+  "name": "touhou-game",
+  "version-string": "0.1.0",
+  "builtin-baseline": "b2cb0da531c2f1f740045bfe7c4dac59f0b2b69c",
+  "dependencies": [
+    {
+      "name": "sdl2",
+      "default-features": false
+    },
+    {
+      "name": "sdl2-image",
+      "default-features": false
+    },
+    "glm",
+    "nlohmann-json",
+    "sol2",
+    "lua",
+    {
+      "name": "imgui",
+      "features": [
+        "docking-experimental",
+        "sdl2-binding",
+        "sdl2-renderer-binding"
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@
 #pragma once
 #include "Danmaku.h"
 #include "clock.h"
-#include <glm.hpp>
+#include <glm/glm.hpp>
 #include <cmath>
 #include <functional>
 

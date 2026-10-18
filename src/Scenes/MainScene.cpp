@@ -3,10 +3,10 @@
 #include "Animation.h"
 #include "GameContext.h"
 #include "ResourcesManager.h"
-#include "Clock.h"
+#include "clock.h"
 #include "Danmaku.h"
 #include <fstream> 
-#include "json.hpp"
+#include <nlohmann/json.hpp>
 #include "imgui.h"
 #include "imgui_impl_sdl2.h"
 #include "imgui_impl_sdlrenderer2.h"

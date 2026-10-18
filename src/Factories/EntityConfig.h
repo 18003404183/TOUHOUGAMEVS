@@ -1,9 +1,9 @@
 #pragma once
 
-#include"glm.hpp"
+#include<glm/glm.hpp>
 #include"unordered_map"
 #include<string>
-#include"json.hpp"
+#include<nlohmann/json.hpp>
 
 using json = nlohmann::json;
 

@@ -1,5 +1,6 @@
 #include "Danmaku.h"
 #include "Config.h"
+#include <algorithm>
 #include <cmath>
 #include "math.h"
 
@@ -98,7 +99,7 @@ void DanmakuPool::update(float delta) {
                         // 推进角度
                         //2026.10.13为了解决有一些角度偏差的问题引入 因为浮点误差 最后转的角度会略大于360度\
                         // 最后一次的deltatime多于360度所需的time(param2)所以最后一次的时间应该取cmd.param2 - d.cmd_timer
-                        float turn_delta = min(delta, cmd.param2 - d.cmd_timer);
+                        float turn_delta = std::min(delta, cmd.param2 - d.cmd_timer);
                         d.current_angle += angular_speed * turn_delta;
                         
                         // 累加时间

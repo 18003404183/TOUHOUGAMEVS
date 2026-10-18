@@ -3,8 +3,6 @@
 #include "ResourcesManager.h"
 #include "SceneManager.h"
 #include "includes.h"
-// #include"EasyxWindow.h"
-// #include"EasyxRender.h"
 #include "SDLRender.h"
 #include "SDLWindow.h"
 #include <SDL.h>
