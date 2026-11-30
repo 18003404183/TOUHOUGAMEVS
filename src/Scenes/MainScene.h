@@ -35,6 +35,8 @@ private:
     std::vector<IUpdateable*> updateables_;
 
     std::unique_ptr<DanmakuPool> enemy_bullets_;
+
+    std::unique_ptr<DanmakuPool> player_bullets_;
     uint16_t test_prefab_id_;
 
     std::unique_ptr<BossScript> boss_script_;

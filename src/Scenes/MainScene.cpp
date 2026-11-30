@@ -92,7 +92,8 @@ void MainScene::on_enter()
         EventManager::get_instance()->publish(e);
         std::cout << "Player Dead!" << std::endl;
     });
-    player_->set_bullet_pool(std::make_unique<DanmakuPool>(10000));
+    this->player_bullets_ =  std::make_unique<DanmakuPool>(10000)
+    player_->set_bullet_pool(player_bullets_.get());
     player_->add_emitter(std::make_unique<Emitter>(
         EmitterSpace::Relative, player_->get_position_ptr(), glm::vec2{-10, -5},
         AimMode::Fixed, nullptr,

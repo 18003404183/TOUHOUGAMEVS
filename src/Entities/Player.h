@@ -81,7 +81,7 @@ public:
     void handle_input();
     bool get_low_speed();
     void add_emitter(std::unique_ptr<Emitter> emitter);
-    void set_bullet_pool(std::unique_ptr<DanmakuPool> player_bullet);
+    void set_bullet_pool(DanmakuPool* player_bullet);
     Collider* get_collider();
     DanmakuPool* get_danmaku_pool();
 

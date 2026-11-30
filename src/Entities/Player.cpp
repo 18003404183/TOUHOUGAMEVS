@@ -7,9 +7,9 @@ void Player::update(float delta_time)
 	this->player_animation_.update(delta_time);
 	if(this->player_bullet_){
 		for(auto& emitter : this->emitters_){
-			emitter.get()->update(delta_time, this->player_bullet_.get());
+			emitter->update(delta_time, this->player_bullet_);
 		}
-		this->player_bullet_.get()->update(delta_time);
+		this->player_bullet_->update(delta_time);
 	}
 	//this->player_image_.set_pos(position_);
 }
@@ -24,7 +24,7 @@ void Player::render(SDLRender& renderer) const
         renderer.draw_circle_outline(this->position_, 4.0f, 255, 255, 255, 255);
     }
 	if(this->player_bullet_){
-		this->player_bullet_.get()->render(renderer);
+		this->player_bullet_->render(renderer);
 	}
 }
 
@@ -141,9 +141,9 @@ void Player::add_emitter(std::unique_ptr<Emitter> emitter)
 	this->emitters_.push_back(std::move(emitter));
 }
 
-void Player::set_bullet_pool(std::unique_ptr<DanmakuPool> player_bullet)
+void Player::set_bullet_pool(DanmakuPool* player_bullet)
 {
-	this->player_bullet_ = std::move(player_bullet);
+	this->player_bullet_ = player_bullet;
 }
 
 Collider *Player::get_collider()
@@ -154,7 +154,7 @@ Collider *Player::get_collider()
 DanmakuPool *Player::get_danmaku_pool()
 {
 	if(this->player_bullet_){
-		return player_bullet_.get();
+		return player_bullet_;
 	}
     return nullptr;
 }
