@@ -75,9 +75,10 @@ public:
         }
         collision_events_.clear();
 
-        for(size_t i = 0; i < collider_list_.size();++i){
+        for(int i = 0; i < collider_list_.size();++i){
             if(!collider_list_[i].get()->is_active()){
                 destroy_collider(collider_list_[i].get());
+                --i;
             }
         }
     }

@@ -155,7 +155,9 @@ void Player::set_bullet_pool(DanmakuPool* player_bullet)
 
 Collider *Player::get_collider()
 {
-    return this->collider_;
+	if(this->collider_){
+		return this->collider_;
+	}
 }
 
 DanmakuPool *Player::get_danmaku_pool()

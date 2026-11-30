@@ -190,9 +190,13 @@ void MainScene::on_update(float delta_time)
 
     ImGui::End();
 
-    if (enemy_bullets_)
+    if(enemy_bullets_)
     {
         enemy_bullets_->update(delta_time);
+    }
+    if(player_bullets_)
+    {
+        player_bullets_->update(delta_time);
     }
 
     ColliderManager::get_instance()->check_pool_collisions(enemy_bullets_.get(), player_->get_collider()->get_layer());
@@ -212,9 +216,13 @@ void MainScene::on_render(SDLRender& renderer)
         a->render(renderer);
     }
 
-    if (enemy_bullets_)
+    if(enemy_bullets_)
     {
         enemy_bullets_->render(renderer);
+    }
+
+    if(player_bullets_){
+        player_bullets_.get()->render(renderer);
     }
 
     if (show_debug_hitbox_)
