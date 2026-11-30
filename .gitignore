@@ -13,3 +13,4 @@ latex/
 !/resources/json/
 /resources/json/*
 !/resources/json/enemy_database.json
+imgui.ini
