@@ -64,16 +64,22 @@ public:
 
         for (auto& event : collision_events_)
         {
-            if (event.collider_object1)
+            if (event.collider_object1&&event.collider_object1->is_active())
             {
                 event.collider_object1->run_on_collide(event.collider_object2);
             }
-            if (event.collider_object2)
+            if (event.collider_object2&&event.collider_object2->is_active())
             {
                 event.collider_object2->run_on_collide(event.collider_object1);
             }
         }
         collision_events_.clear();
+
+        for(size_t i = 0; i < collider_list_.size();++i){
+            if(!collider_list_[i].get()->is_active()){
+                destroy_collider(collider_list_[i].get());
+            }
+        }
     }
 
     void check_pool_collisions(DanmakuPool* pool, int target_layer);

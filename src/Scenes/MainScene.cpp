@@ -90,6 +90,7 @@ void MainScene::on_enter()
         e.data = a;
         e.type = EventType::PlayerDead;
         EventManager::get_instance()->publish(e);
+        p->get_collider()->set_active(false);
         std::cout << "Player Dead!" << std::endl;
     });
     this->player_bullets_ =  std::make_unique<DanmakuPool>(10000);

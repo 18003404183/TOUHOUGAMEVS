@@ -107,6 +107,7 @@ std::unique_ptr<Enemy> EnemyFactory::build_enemy(const std::string& enemy_name, 
         if(e->get_hp() <= 0 && e->is_alive()){
             e->set_alive(false);
             
+            e->collider_->set_active(false);
             Event ev;
             ev.type = EventType::EnemyDsetroyed;
             ev.data = e;

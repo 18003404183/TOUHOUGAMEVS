@@ -75,6 +75,15 @@ IEntity* Collider::get_owner() const
     return owner_;
 }
 
+bool Collider::is_active() const
+{
+    return this->is_active_;
+}
+
+void Collider::set_active(bool state){
+    this->is_active_ = state;
+}
+
 Collider::~Collider()
 {
     delete shape_;

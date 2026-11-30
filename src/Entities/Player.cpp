@@ -19,6 +19,10 @@ void Player::update(float delta_time)
 
 void Player::render(SDLRender& renderer) const
 {
+
+	if(!(this->active_ && this->alive_)){
+		return;
+	}
 	//this->player_image_.render(renderer, this->position_);
 	//renderer.draw_texture(this->player_atlas_->get_texture(), this->position_, {1,1}, {200,200}, this->player_atlas_->get_frame(Context::instances()->game_frame % (this->player_atlas_->get_max_index())), 0, 255);
 	this->player_animation_.render(renderer, this->position_);

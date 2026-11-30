@@ -80,7 +80,7 @@ void ColliderManager::check_pool_collisions(DanmakuPool* pool, int target_layer)
                         }
                     }, prefab.hitbox);
 
-                    if(is_hit){
+                    if(is_hit&&target_col->is_active()){
                         pool->destroy_bullet(bullet);
                         //pool->count--;
                         this->collision_events_.push_back({target_col, nullptr});

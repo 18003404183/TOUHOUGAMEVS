@@ -72,6 +72,8 @@ public:
     Shape* get_shape() const;
     void set_owner(IEntity* entity);
     IEntity* get_owner() const;
+    bool is_active() const;
+    void set_active(bool state);
     ~Collider();
 
 private:
@@ -79,4 +81,5 @@ private:
     std::function<void(Collider* other)> on_collide_;
     Shape* shape_;
     IEntity* owner_;
+    bool is_active_ = true;
 };

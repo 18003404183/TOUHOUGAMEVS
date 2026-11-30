@@ -36,8 +36,9 @@ public:
         collider_->set_on_collide([this](Collider* other)
         {
             alive_ = false;
-
+            this->collider_->set_active(false);
             std::cout << "die" << std::endl;
+
         });
     }
 
