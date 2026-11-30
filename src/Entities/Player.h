@@ -36,6 +36,7 @@ public:
         collider_->set_on_collide([this](Collider* other)
         {
             alive_ = false;
+
             std::cout << "die" << std::endl;
         });
     }
@@ -94,6 +95,6 @@ private:
     int shoot_cooldown_ = 0;
 
     Collider* collider_ = nullptr;
-    std::unique_ptr<DanmakuPool> player_bullet_;
+    DanmakuPool* player_bullet_;
     std::vector<std::unique_ptr<Emitter>> emitters_;
 };

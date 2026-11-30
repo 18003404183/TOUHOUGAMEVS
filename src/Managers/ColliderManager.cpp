@@ -42,7 +42,7 @@ void ColliderManager::check_pool_collisions(DanmakuPool* pool, int target_layer)
         Collider* target_col = col_ptr.get();
         IEntity* owner = target_col->get_owner();
 
-        if (target_col->get_layer() == target_layer && owner && owner->is_active()) {
+        if ((target_col->get_layer() == target_layer) && owner && owner->is_active()){
             
             Shape* shape = target_col->get_shape();
             if (shape->get_shape() == ShapeType::circle) {

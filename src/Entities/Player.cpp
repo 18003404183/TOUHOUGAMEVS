@@ -2,6 +2,9 @@
 
 void Player::update(float delta_time)
 {
+	if(!(this->active_ && this->alive_)){
+		return;
+	}
 	std::cout << "Player::update called with delta_time: " << delta_time << std::endl;
 	this->position_ += this->velocity_ * delta_time;
 	this->player_animation_.update(delta_time);
