@@ -12,7 +12,7 @@ void Player::update(float delta_time)
 		for(auto& emitter : this->emitters_){
 			emitter->update(delta_time, this->player_bullet_);
 		}
-		this->player_bullet_->update(delta_time);
+		//this->player_bullet_->update(delta_time);
 	}
 	//this->player_image_.set_pos(position_);
 }
