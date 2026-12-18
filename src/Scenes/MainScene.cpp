@@ -206,7 +206,7 @@ void MainScene::on_update(float delta_time)
     }
     ColliderManager::get_instance()->check_and_resolve_collisions();
 
-    boss_script_.get()->update(delta_time);    
+    boss_script_.get()->update(delta_time);
 }
 
 void MainScene::on_render(SDLRender& renderer)
