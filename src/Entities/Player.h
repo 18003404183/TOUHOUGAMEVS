@@ -90,12 +90,12 @@ public:
 private:
     bool alive_ = true;
     int hp_ = 100;
-    Image player_image_;
-    Animation player_animation_;
     bool is_low_speed_ = false;
     int shoot_cooldown_ = 0;
 
+    Image player_image_;
+    Animation player_animation_;
     Collider* collider_ = nullptr;
-    DanmakuPool* player_bullet_;
+    DanmakuPool* player_bullet_ = nullptr;
     std::vector<std::unique_ptr<Emitter>> emitters_;
 };

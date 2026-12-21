@@ -30,9 +30,9 @@ void Player::render(SDLRender& renderer) const
         renderer.draw_circle_outline(this->position_, 6.0f, 255, 0, 0, 255);
         renderer.draw_circle_outline(this->position_, 4.0f, 255, 255, 255, 255);
     }
-	if(this->player_bullet_){
-		this->player_bullet_->render(renderer);
-	}
+	// if(this->player_bullet_){
+	// 	this->player_bullet_->render(renderer);
+	// }
 }
 
 bool Player::is_active() const
