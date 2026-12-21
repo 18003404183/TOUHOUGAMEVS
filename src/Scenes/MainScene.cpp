@@ -251,9 +251,9 @@ void MainScene::on_render(SDLRender& renderer)
         }
         for(auto& d : this->player_bullets_->get_raw_pool()){
             if (!d.active) continue;
-            if (const auto& pre = std::get_if<CircleHitbox>(&enemy_bullets_->get_prefab(d.prefab_id).hitbox))
-            {
-                renderer.draw_circle_outline(d.pos, pre->radius, 254, 0, 0);
+            const auto prefab = DanmakuPool::get_prefab(d.prefab_id);
+            if(const auto* box = std::get_if<CircleHitbox>(&prefab.hitbox)){
+                renderer.draw_circle_outline(d.pos, box->radius, 254, 0, 0);
             }
         }
     }
