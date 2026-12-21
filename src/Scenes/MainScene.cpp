@@ -200,7 +200,7 @@ void MainScene::on_update(float delta_time)
     }
 
     ColliderManager::get_instance()->check_pool_collisions(enemy_bullets_.get(), player_->get_collider()->get_layer());
-    if (player_ && this->player_bullets_)
+    if (this->player_bullets_)
     {
         ColliderManager::get_instance()->check_pool_collisions(this->player_bullets_.get(), 1);
     }
@@ -249,7 +249,7 @@ void MainScene::on_render(SDLRender& renderer)
                 renderer.draw_circle_outline(d.pos, pre->radius, 254, 0, 0);
             }
         }
-        for(auto& d : this->player_bullets_.get()->get_raw_pool()){
+        for(auto& d : this->player_bullets_->get_raw_pool()){
             if (!d.active) continue;
             if (const auto& pre = std::get_if<CircleHitbox>(&enemy_bullets_->get_prefab(d.prefab_id).hitbox))
             {
