@@ -159,11 +159,3 @@ Collider *Player::get_collider()
 		return this->collider_;
 	}
 }
-
-DanmakuPool *Player::get_danmaku_pool()
-{
-	if(this->player_bullet_){
-		return player_bullet_;
-	}
-    return nullptr;
-}

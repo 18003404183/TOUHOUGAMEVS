@@ -85,7 +85,6 @@ public:
     void add_emitter(std::unique_ptr<Emitter> emitter);
     void set_bullet_pool(DanmakuPool* player_bullet);
     Collider* get_collider();
-    DanmakuPool* get_danmaku_pool();
 
 private:
     bool alive_ = true;
