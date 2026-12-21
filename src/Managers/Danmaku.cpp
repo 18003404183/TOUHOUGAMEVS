@@ -169,6 +169,7 @@ std::vector<DanmakuData> &DanmakuPool::get_raw_pool()
 
 DanmakuPrefab DanmakuPool::get_prefab(int id)
 {
+    
     return prefabs_[id];
 }
 
