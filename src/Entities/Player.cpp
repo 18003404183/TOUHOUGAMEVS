@@ -35,31 +35,6 @@ void Player::render(SDLRender& renderer) const
 	// }
 }
 
-bool Player::is_active() const
-{
-	return this->active_;
-}
-
-glm::vec2 Player::get_position() const
-{
-	return this->position_;
-}
-
-void Player::set_position(const glm::vec2& new_position)
-{
-	this->position_ = new_position;
-}
-
-glm::vec2 Player::get_velocity() const
-{
-	return this->velocity_;
-}
-
-void Player::set_velocity(const glm::vec2& new_velocity)
-{
-	this->velocity_ = new_velocity;
-}
-
 void Player::set_image(Image image){
 	this->player_image_ = image;
 }

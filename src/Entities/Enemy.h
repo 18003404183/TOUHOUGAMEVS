@@ -31,13 +31,6 @@ public:
     void update(float delta_time) override;
     void render(SDLRender& renderer) const override;
 
-    virtual bool is_active() const override;
-    virtual void set_active(bool active);
-
-    virtual glm::vec2 get_position() const override;
-    virtual void set_position(const glm::vec2& new_position) override;
-    virtual glm::vec2 get_velocity() const override;
-    virtual void set_velocity(const glm::vec2& new_velocity) override;
     virtual float set_hp(int hp);
     virtual float get_hp() const;
     virtual void take_damage(float damage);

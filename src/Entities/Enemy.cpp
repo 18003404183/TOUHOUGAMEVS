@@ -26,37 +26,6 @@ void Enemy::render(SDLRender& renderer) const
 	this->enemy_animation_.render(renderer, this->position_);
 }
 
-bool Enemy::is_active() const
-{
-	return this->active_;
-}
-
-void Enemy::set_active(bool active)
-{
-	this->active_ = active;
-}
-
-glm::vec2 Enemy::get_position() const
-{
-	return this->position_;
-}
-
-
-void Enemy::set_position(const glm::vec2& new_position)
-{
-	this->position_ = new_position;
-}
-
-glm::vec2 Enemy::get_velocity() const
-{
-	return this->velocity_;
-}
-
-void Enemy::set_velocity(const glm::vec2& new_velocity)
-{
-	this->velocity_ = new_velocity;
-}
-
 float Enemy::set_hp(int hp)
 {
 	return this->hp_ = hp;

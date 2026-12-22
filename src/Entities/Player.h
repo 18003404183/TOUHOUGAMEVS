@@ -66,12 +66,6 @@ public:
     void update(float delta_time) override;
     void render(SDLRender& renderer) const override;
 
-    bool is_active() const override;
-
-    glm::vec2 get_position() const override;
-    void set_position(const glm::vec2& new_position) override;
-    glm::vec2 get_velocity() const override;
-    void set_velocity(const glm::vec2& new_velocity) override;
     void set_image(Image image);
     bool is_alive() const;
     void set_alive(bool alive);
