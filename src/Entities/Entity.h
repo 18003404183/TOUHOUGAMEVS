@@ -2,30 +2,33 @@
 
 #pragma once
 #include "includes.h"
+#include "IRenderable.h"
+#include "IUpdateable.h" 
 
 enum class EntityType
 {
+    Default = 0,
     Player,
     Enemy,
     Danmaku
 };
 
-class Entity
+class Entity : public IRenderable, public IUpdateable
 {
 protected:
     glm::vec2 position_{0, 0};
     glm::vec2 velocity_{0, 0};
     bool active_ = true;
-    EntityType entity_type_;
+    EntityType entity_type_ = EntityType::Default;
 
 public:
-    virtual void set_active(bool active) { this->active_ = active; };
-    virtual bool is_active() const { return this->active_; };
-    virtual EntityType get_entity_type() const { return entity_type_; }
+    void set_active(bool active) { this->active_ = active; };
+    bool is_active() const { return this->active_; };
+    EntityType get_entity_type() const { return entity_type_; }
     virtual ~Entity() = default;
-    virtual glm::vec2 get_position() const { return this->position_; };
-    virtual glm::vec2* get_position_ptr() { return &position_; }
-    virtual void set_position(const glm::vec2& new_position) { this->position_ = new_position; };
-    virtual glm::vec2 get_velocity() const { return this->velocity_; };
-    virtual void set_velocity(const glm::vec2& new_velocity) { this->velocity_ = new_velocity; };
+    glm::vec2 get_position() const { return this->position_; };
+    const glm::vec2* const get_position_ptr() const { return &position_; }
+    void set_position(const glm::vec2& new_position) { this->position_ = new_position; };
+    glm::vec2 get_velocity() const { return this->velocity_; };
+    void set_velocity(const glm::vec2& new_velocity) { this->velocity_ = new_velocity; };
 };

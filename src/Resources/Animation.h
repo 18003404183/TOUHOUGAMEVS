@@ -12,19 +12,19 @@ public IUpdateable
 private:
     
     //目前帧
-    int current_index;
+    int current_index = 0;
     //帧合集
     Atlas* atlas;
     //帧计时器
     Clock clock;
     //是否是循环动画
-    bool is_loop;
+    bool is_loop = false;
     //一个动画帧持续多少游戏时
-    float frame_speed;
+    float frame_speed = 0.0;
     //动画缩放比例
-    glm::vec2 scale;
+    glm::vec2 scale = {0,0};
     //渲染时在屏幕上的宽高
-    glm::vec2 wh;
+    glm::vec2 wh = {0,0};
 
 
 

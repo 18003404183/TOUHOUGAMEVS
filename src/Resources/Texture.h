@@ -62,5 +62,5 @@ protected:
 
 private:
     SDL_Texture* data;
-    int w, h;
+    int w = 0, h = 0;
 };

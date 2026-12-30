@@ -60,7 +60,7 @@ void Enemy::set_image(const Image& image){
 	this->image_ = image;
 }
 
-Image& Enemy::get_image(){
+const Image& Enemy::get_image(){
 	return this->image_;
 }
 

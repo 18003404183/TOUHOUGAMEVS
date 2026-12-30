@@ -1,7 +1,5 @@
 #pragma once
 #include "Entity.h"
-#include "IUpdateable.h"
-#include "IRenderable.h"
 #include "Image.h"
 #include "Collider.h"
 #include "Animation.h"
@@ -9,7 +7,7 @@
 #include "Emitter.h"
 #include "Danmaku.h"
 
-class Enemy : public Entity, public IUpdateable, public IRenderable
+class Enemy : public Entity
 {
 public:
     Enemy()
@@ -39,7 +37,7 @@ public:
     virtual void set_alive(bool alive);
 
     void set_image(const Image& image);
-    Image& get_image();
+    const Image& get_image();
 
     void on_collision();
 

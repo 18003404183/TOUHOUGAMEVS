@@ -56,7 +56,7 @@ public:
 
 private:
     std::vector<SDL_Rect> frames;
-    glm::vec2 wh;
+    glm::vec2 wh {0,0};
     Texture* texture;
 };
 

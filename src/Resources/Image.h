@@ -2,7 +2,6 @@
 
 #include"Texture.h"
 #include"IRenderable.h"
-#include"IUpdateable.h"
 #include"includes.h"
 
 class SDLRender;
@@ -28,7 +27,7 @@ public:
 	inline void set_data(Texture* d) { data = d; this->wh = {data->width(),data->height()}; }
 
 	// position
-	inline const glm::vec2 get_pos() const { return pos; }
+	inline glm::vec2 get_pos() const { return pos; }
 	inline void set_pos(const glm::vec2& p) { pos = p; }
 
 	// scale
@@ -59,16 +58,16 @@ public:
 	//virtual void update(float deltaTime);
 
 private:
-	Texture* data;//��Ԫ
+	Texture* data = nullptr;//��Ԫ
 
 	//����
-	glm::vec2 wh;
+	glm::vec2 wh = {0,0};
 	//λ��float ��ͼ������ĵ�
-	glm::vec2 pos;
+	glm::vec2 pos = {0,0};
 	//���ű��� float
-	glm::vec2 scale;
+	glm::vec2 scale = {0,0};
 	//��ת�Ƕ� float
-	double rotation;
+	double rotation = 0.0;
 	//͸����  unsigned char
 	unsigned char alpha = 255;
 };
