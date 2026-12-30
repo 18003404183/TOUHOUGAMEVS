@@ -109,7 +109,7 @@ void MainScene::on_enter()
         0.066f, -1
     ));
 
-    entities_.push_back(std::unique_ptr<IEntity>(player_));
+    entities_.push_back(std::unique_ptr<Entity>(player_));
 
     EventManager::get_instance()->subscribe(EventType::PlayerDead,[](const Event& event){
         

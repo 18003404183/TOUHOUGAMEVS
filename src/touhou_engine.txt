@@ -506,7 +506,7 @@ void Enemy::set_bullet_pool(DanmakuPool* pool)
 .\Entities\Enemy.h
 ---
 #pragma once
-#include "IEntity.h"
+#include "Entity.h"
 #include "IUpdateable.h"
 #include "IRenderable.h"
 #include "Image.h"
@@ -516,7 +516,7 @@ void Enemy::set_bullet_pool(DanmakuPool* pool)
 #include "Emitter.h"
 #include "Danmaku.h"
 
-class Enemy : public IEntity, public IUpdateable, public IRenderable
+class Enemy : public Entity, public IUpdateable, public IRenderable
 {
 public:
     Enemy()
@@ -580,7 +580,7 @@ private:
 };
 
 ---
-.\Entities\IEntity.h
+.\Entities\Entity.h
 ---
 #pragma once
 #include "includes.h"
@@ -592,7 +592,7 @@ enum class EntityType
     Danmaku
 };
 
-class IEntity
+class Entity
 {
 protected:
     glm::vec2 position_{0, 0};
@@ -603,7 +603,7 @@ protected:
 public:
     virtual bool is_active() const = 0;
     virtual EntityType get_entity_type() const { return entity_type_; }
-    virtual ~IEntity() = default;
+    virtual ~Entity() = default;
     virtual glm::vec2 get_position() const = 0;
     virtual glm::vec2* get_position_ptr() { return &position_; }
     virtual void set_position(const glm::vec2& new_position) = 0;
@@ -779,7 +779,7 @@ DanmakuPool *Player::get_danmaku_pool()
 .\Entities\Player.h
 ---
 #pragma once
-#include"IEntity.h"
+#include"Entity.h"
 #include"IRenderable.h"
 #include"IUpdateable.h"
 #include"Image.h"
@@ -791,7 +791,7 @@ DanmakuPool *Player::get_danmaku_pool()
 #include"Danmaku.h"
 #include"IInput.h"
 
-class Player : public IEntity, public IRenderable, public IUpdateable
+class Player : public Entity, public IRenderable, public IUpdateable
 {
 public:
     Player() = default;
@@ -1480,7 +1480,7 @@ public:
 #include <type_traits>
 #include"ColliderManager.h"
 #include"Danmaku.h"
-#include"IEntity.h"
+#include"Entity.h"
 #include"Config.h"
 
 // 碰撞检测代码量经过双重分发估计会大量增长 所以之后考虑重构 通过更加彻底的模板元编程
@@ -1518,7 +1518,7 @@ void ColliderManager::check_pool_collisions(DanmakuPool* pool, int target_layer)
 
     for (auto& col_ptr : this->collider_list_) {
         Collider* target_col = col_ptr.get();
-        IEntity* owner = target_col->get_owner();
+        Entity* owner = target_col->get_owner();
 
         if (target_col->get_layer() == target_layer && owner && owner->is_active()) {
             
@@ -1600,7 +1600,7 @@ public:
         return &instance;
     }
 
-    Collider* create_collider(Shape* shape, int layer, IEntity* owner)
+    Collider* create_collider(Shape* shape, int layer, Entity* owner)
     {
         auto new_collider = std::make_unique<Collider>(shape, layer, owner);
         auto collider = new_collider.get();
@@ -2449,7 +2449,7 @@ struct AABB
 ---
 #include "Collider.h"
 
-Collider::Collider(Shape* shape, int layer, std::function<void(Collider* other)> func, IEntity* owner)
+Collider::Collider(Shape* shape, int layer, std::function<void(Collider* other)> func, Entity* owner)
 {
     assert(shape != nullptr && "Collider initialization failed: Shape cannot be null!");
     shape_ = shape;
@@ -2458,7 +2458,7 @@ Collider::Collider(Shape* shape, int layer, std::function<void(Collider* other)>
     owner_ = owner;
 }
 
-Collider::Collider(Shape* shape, int layer, IEntity* owner)
+Collider::Collider(Shape* shape, int layer, Entity* owner)
 {
     assert(shape != nullptr && "Collider initialization failed: Shape cannot be null!");
     layer_ = layer;
@@ -2514,12 +2514,12 @@ Shape* Collider::get_shape() const
     return shape_;
 }
 
-void Collider::set_owner(IEntity* entity)
+void Collider::set_owner(Entity* entity)
 {
     owner_ = entity;
 }
 
-IEntity* Collider::get_owner() const
+Entity* Collider::get_owner() const
 {
     return owner_;
 }
@@ -2534,7 +2534,7 @@ Collider::~Collider()
 ---
 #pragma once
 
-#include"IEntity.h"
+#include"Entity.h"
 #include <functional>
 
 enum class ShapeType{
@@ -2594,8 +2594,8 @@ class Collider
 {
 public:
     Collider() = delete;
-    Collider(Shape* shape, int layer, std::function<void(Collider* other)> func, IEntity* entity);
-    Collider(Shape* shape, int layer, IEntity* entity);
+    Collider(Shape* shape, int layer, std::function<void(Collider* other)> func, Entity* entity);
+    Collider(Shape* shape, int layer, Entity* entity);
     Collider(const Collider& other);
     Collider& operator=(const Collider& other);
     void set_layer(int layer);
@@ -2604,15 +2604,15 @@ public:
     void set_shape(Shape* shape);
     int get_layer() const;
     Shape* get_shape() const;
-    void set_owner(IEntity* entity);
-    IEntity* get_owner() const;
+    void set_owner(Entity* entity);
+    Entity* get_owner() const;
     ~Collider();
 
 private:
     int layer_;
     std::function<void(Collider* other)> on_collide_;
     Shape* shape_;
-    IEntity* owner_;
+    Entity* owner_;
 };
 
 ---
@@ -3795,7 +3795,7 @@ void MainScene::on_enter()
         0.066f, -1
     ));
 
-    entities_.push_back(std::unique_ptr<IEntity>(player_));
+    entities_.push_back(std::unique_ptr<Entity>(player_));
 
     std::ifstream file("resources\\level1.json");
     if(!file.is_open()){
@@ -3858,7 +3858,7 @@ void MainScene::on_enter()
                 ));
 
                 // 挂载到场景中
-                entities_.push_back(std::unique_ptr<IEntity>(e));
+                entities_.push_back(std::unique_ptr<Entity>(e));
                 renderables_.push_back(e);
                 updateables_.push_back(e);
 
@@ -4057,7 +4057,7 @@ public:
 private:
     Clock clock_;
     Player* player_ = nullptr;
-    std::vector<std::unique_ptr<IEntity>> entities_;
+    std::vector<std::unique_ptr<Entity>> entities_;
     std::vector<IRenderable*> renderables_;
     std::vector<IUpdateable*> updateables_;
 

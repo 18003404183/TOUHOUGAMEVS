@@ -2,7 +2,7 @@
 #include <type_traits>
 #include"ColliderManager.h"
 #include"Danmaku.h"
-#include"IEntity.h"
+#include"Entity.h"
 #include"Config.h"
 
 // 碰撞检测代码量经过双重分发估计会大量增长 所以之后考虑重构 通过更加彻底的模板元编程
@@ -40,7 +40,7 @@ void ColliderManager::check_pool_collisions(DanmakuPool* pool, int target_layer)
 
     for (auto& col_ptr : this->collider_list_) {
         Collider* target_col = col_ptr.get();
-        IEntity* owner = target_col->get_owner();
+        Entity* owner = target_col->get_owner();
 
         if ((target_col->get_layer() == target_layer) && owner && owner->is_active()){
             

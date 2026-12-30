@@ -23,7 +23,7 @@ public:
         return &instance;
     }
 
-    Collider* create_collider(Shape* shape, int layer, IEntity* owner)
+    Collider* create_collider(Shape* shape, int layer, Entity* owner)
     {
         auto new_collider = std::make_unique<Collider>(shape, layer, owner);
         auto collider = new_collider.get();

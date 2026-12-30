@@ -1,5 +1,5 @@
 #pragma once
-#include "IEntity.h"
+#include "Entity.h"
 #include "IUpdateable.h"
 #include "IRenderable.h"
 #include "Image.h"
@@ -9,7 +9,7 @@
 #include "Emitter.h"
 #include "Danmaku.h"
 
-class Enemy : public IEntity, public IUpdateable, public IRenderable
+class Enemy : public Entity, public IUpdateable, public IRenderable
 {
 public:
     Enemy()

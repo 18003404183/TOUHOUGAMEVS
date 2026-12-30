@@ -1,6 +1,6 @@
 #pragma once
 
-#include"IEntity.h"
+#include"Entity.h"
 #include <functional>
 
 enum class ShapeType{
@@ -60,8 +60,8 @@ class Collider
 {
 public:
     Collider() = delete;
-    Collider(Shape* shape, int layer, std::function<void(Collider* other)> func, IEntity* entity);
-    Collider(Shape* shape, int layer, IEntity* entity);
+    Collider(Shape* shape, int layer, std::function<void(Collider* other)> func, Entity* entity);
+    Collider(Shape* shape, int layer, Entity* entity);
     Collider(const Collider& other);
     Collider& operator=(const Collider& other);
     void set_layer(int layer);
@@ -70,8 +70,8 @@ public:
     void set_shape(Shape* shape);
     int get_layer() const;
     Shape* get_shape() const;
-    void set_owner(IEntity* entity);
-    IEntity* get_owner() const;
+    void set_owner(Entity* entity);
+    Entity* get_owner() const;
     bool is_active() const;
     void set_active(bool state);
     ~Collider();
@@ -80,6 +80,6 @@ private:
     int layer_;
     std::function<void(Collider* other)> on_collide_;
     Shape* shape_;
-    IEntity* owner_;
+    Entity* owner_;
     bool is_active_ = true;
 };

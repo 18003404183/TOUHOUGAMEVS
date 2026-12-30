@@ -30,7 +30,7 @@ public:
 private:
     Clock clock_;
     Player* player_ = nullptr;
-    std::vector<std::unique_ptr<IEntity>> entities_;
+    std::vector<std::unique_ptr<Entity>> entities_;
     std::vector<IRenderable*> renderables_;
     std::vector<IUpdateable*> updateables_;
 

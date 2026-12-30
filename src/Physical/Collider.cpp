@@ -1,6 +1,6 @@
 #include "Collider.h"
 
-Collider::Collider(Shape* shape, int layer, std::function<void(Collider* other)> func, IEntity* owner)
+Collider::Collider(Shape* shape, int layer, std::function<void(Collider* other)> func, Entity* owner)
 {
     assert(shape != nullptr && "Collider initialization failed: Shape cannot be null!");
     shape_ = shape;
@@ -9,7 +9,7 @@ Collider::Collider(Shape* shape, int layer, std::function<void(Collider* other)>
     owner_ = owner;
 }
 
-Collider::Collider(Shape* shape, int layer, IEntity* owner)
+Collider::Collider(Shape* shape, int layer, Entity* owner)
 {
     assert(shape != nullptr && "Collider initialization failed: Shape cannot be null!");
     layer_ = layer;
@@ -65,12 +65,12 @@ Shape* Collider::get_shape() const
     return shape_;
 }
 
-void Collider::set_owner(IEntity* entity)
+void Collider::set_owner(Entity* entity)
 {
     owner_ = entity;
 }
 
-IEntity* Collider::get_owner() const
+Entity* Collider::get_owner() const
 {
     return owner_;
 }

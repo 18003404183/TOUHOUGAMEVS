@@ -1,6 +1,6 @@
 #pragma once
 #include"includes.h"
-#include"IEntity.h"
+#include"Entity.h"
 #include"IRenderable.h"
 #include"IUpdateable.h"
 #include"SDLRender.h"
@@ -16,15 +16,15 @@ public:
 	virtual void on_input() = 0;
 
 protected:
-	std::vector<std::unique_ptr<IEntity>> entities;
+	std::vector<std::unique_ptr<Entity>> entities;
 	std::vector<IRenderable*> renderables;
 	std::vector<IUpdateable*> updateables;
 
-	//ÿ����������ӵ������һ�������?
+	//ÿ����������ӵ������һ�������?
 
 	//ÿ����������ά��һ���Լ�����Ⱦ��
 
-	//�������� ���ڱ�Ƕ����Ƿ���Ҫ��������?
+	//�������� ���ڱ�Ƕ����Ƿ���Ҫ��������?
 	bool is_render_queue_dirty;
 	bool is_update_queue_dirty;
 

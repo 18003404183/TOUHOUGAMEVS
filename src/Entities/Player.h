@@ -1,5 +1,5 @@
 #pragma once
-#include"IEntity.h"
+#include"Entity.h"
 #include"IRenderable.h"
 #include"IUpdateable.h"
 #include"Image.h"
@@ -11,7 +11,7 @@
 #include"Danmaku.h"
 #include"IInput.h"
 
-class Player : public IEntity, public IRenderable, public IUpdateable
+class Player : public Entity, public IRenderable, public IUpdateable
 {
 public:
     Player() = default;
