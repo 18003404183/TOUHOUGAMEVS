@@ -56,6 +56,7 @@ public:
         position_ = pc.position;
         velocity_ = pc.velocity;
         alive_ = pc.is_alive;
+        this->entity_type_ = EntityType::Player;
     }
 
     Player(const Player& other) = delete;

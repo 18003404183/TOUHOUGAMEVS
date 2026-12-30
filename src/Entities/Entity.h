@@ -5,7 +5,7 @@
 #include "IRenderable.h"
 #include "IUpdateable.h" 
 
-enum class EntityType
+enum class EntityType : uint8_t
 {
     Default = 0,
     Player,

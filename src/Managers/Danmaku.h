@@ -68,12 +68,13 @@ struct DanmakuData{
     glm::vec2 vel;
     float current_speed;
     float current_angle;//这里需要考虑一个问题 初始时候的弹幕朝向该如何表示(比如同样的弹幕贴图 可能朝上是0度 朝下是0度)
+    float cmd_timer;
 
     uint16_t prefab_id;//预制菜id
     uint16_t trajectory_id;//轨迹id
 
     uint8_t current_cmd_index;
-    float cmd_timer;
+
 
     bool active;
 
