@@ -35,10 +35,6 @@ void Player::render(SDLRender& renderer) const
 	// }
 }
 
-void Player::set_image(Image image){
-	this->player_image_ = image;
-}
-
 bool Player::is_alive() const
 {
     return this->alive_;
@@ -70,7 +66,7 @@ void Player::set_animation(Animation animation)
 	this->player_animation_ = animation;
 }
 
-Animation& Player::get_animation()
+const Animation& Player::get_animation() const
 {
     return this->player_animation_;
 }
@@ -84,10 +80,8 @@ void Player::handle_input()
 {
 	if (!this->alive_ || !this->active_) return;
 
-    // ===== 1. 处理移动与低速模式 (Shift) =====
     this->is_low_speed_ = IInput::get_key(KeyType::SHIFT)->get_state();
     
-    // 注意：既然你在 update 里乘了 delta_time，这里的速度应该是"像素/秒"
     float current_speed = this->is_low_speed_ ? 250.0f : 550.0f; 
 
     glm::vec2 move_dir{0.0f, 0.0f};
@@ -128,7 +122,7 @@ void Player::set_bullet_pool(DanmakuPool* player_bullet)
 	this->player_bullet_ = player_bullet;
 }
 
-Collider *Player::get_collider()
+const Collider *Player::get_collider() const
 {
 	if(this->collider_){
 		return this->collider_;

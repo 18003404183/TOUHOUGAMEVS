@@ -64,37 +64,22 @@ void MainScene::on_enter()
     // ==========================================
     Texture* v = ResourcesManager::get_instance()->get_texture("resources\\2.png");
     glm::vec2 pos(500, 500);
+    glm::vec2 ve(10,10);
     glm::vec2 scale(1, 1);
 
-    Image player_image = Image(v, pos, scale, 0, 255);
     Atlas* player_atlas = ResourcesManager::get_instance()->get_atlas("resources\\6.png");
 
     Context::instances()->set_player_context(pos, {0, 0}, true, true, 100);
     PlayerContext pc = Context::instances()->get_player_context();
-    player_ = new Player(pos, {0, 0}, 100);
 
-    player_->set_image(player_image);
     Animation animation(player_atlas, 0.1);
 
     Collider* player_collider = ColliderManager::get_instance()->create_collider(new Circle(10), 0, player_);
 
-    renderables_.push_back(player_);
-    updateables_.push_back(player_);
-    player_->set_animation(animation);
-    player_->set_collider(player_collider);
-    player_->get_collider()->set_on_collide([p = player_](Collider* other)
-    {
-        p->set_alive(false);
-        Event e;
-        int* a = new int(0);
-        e.data = a;
-        e.type = EventType::PlayerDead;
-        EventManager::get_instance()->publish(e);
-        p->get_collider()->set_active(false);
-        std::cout << "Player Dead!" << std::endl;
-    });
+
     this->player_bullets_ =  std::make_unique<DanmakuPool>(10000);
-    player_->set_bullet_pool(player_bullets_.get());
+    player_ = new Player(pos,ve,100,animation,player_collider,player_bullets_.get());
+
     player_->add_emitter(std::make_unique<Emitter>(
         EmitterSpace::Relative, player_->get_position_ptr(), glm::vec2{-10, -5},
         AimMode::Fixed, nullptr,
@@ -109,6 +94,8 @@ void MainScene::on_enter()
         0.066f, -1
     ));
 
+    renderables_.push_back(player_);
+    updateables_.push_back(player_);
     entities_.push_back(std::unique_ptr<Entity>(player_));
 
     EventManager::get_instance()->subscribe(EventType::PlayerDead,[](const Event& event){
@@ -244,7 +231,9 @@ void MainScene::on_render(SDLRender& renderer)
         for (auto& d : enemy_bullets_->get_raw_pool())
         {
             if (!d.active) continue;
-            if (const auto& pre = std::get_if<CircleHitbox>(&enemy_bullets_->get_prefab(d.prefab_id).hitbox))
+            DanmakuPrefab p = DanmakuPool::get_prefab(d.prefab_id);
+            auto hit_box = p.hitbox;
+            if (const auto& pre = std::get_if<CircleHitbox>(&hit_box))
             {
                 renderer.draw_circle_outline(d.pos, pre->radius, 254, 0, 0);
             }

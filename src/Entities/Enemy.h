@@ -11,6 +11,7 @@ class Enemy : public Entity
 {
 public:
     Enemy()
+        : Entity(EntityType::Enemy)
     {
         entity_type_ = EntityType::Enemy;
     }
